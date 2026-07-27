@@ -1,0 +1,36 @@
+{
+  "bindings": [
+    {
+      "authLevel": "function",
+      "type": "httpTrigger",
+      "direction": "in",
+      "name": "req",
+      "methods": [
+        "get",
+        "post"
+      ]
+    },
+    {
+      "type": "cosmosDB",
+      "direction": "in",
+      "name": "documents",
+      "connection": "CosmosDB",
+      "databaseName": "BookmarksDB",
+      "containerName": "Bookmarks",
+      "sqlQuery": "SELECT * FROM c"
+    },
+    {
+      "type": "cosmosDB",
+      "direction": "out",
+      "name": "newDocument",
+      "connection": "CosmosDB",
+      "databaseName": "BookmarksDB",
+      "containerName": "Bookmarks"
+    },
+    {
+      "type": "http",
+      "direction": "out",
+      "name": "res"
+    }
+  ]
+}
